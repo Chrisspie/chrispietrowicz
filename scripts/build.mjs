@@ -8,7 +8,7 @@ const email = 'krzysztof.pietrowicz@gmail.com';
 const booking = '';
 const linkedin = 'https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/';
 const reviews = 'https://reviewscoach.com/';
-const version = '20261119c';
+const version = '20261201a';
 
 const root = new URL('../', import.meta.url);
 const e = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -51,14 +51,12 @@ function render(lang, isRoot = false) {
 
 <section class="section wrap" id="situations" aria-labelledby="situations-title"><h2 id="situations-title">${e(c.situationsTitle)}</h2><div class="situations">${c.situations.map(([title, text]) => `<article><h3>${e(title)}</h3><p>${e(text)}</p></article>`).join('')}</div></section>
 
-<section class="section wrap split" id="fixes" aria-labelledby="fixes-title"><div><h2 id="fixes-title">${e(c.fixTitle)}</h2><p class="section-intro">${e(c.fixIntro)}</p></div><ul class="checklist">${c.fixes.map(item => `<li>${e(item)}</li>`).join('')}</ul></section>
 
 <section class="section wrap" id="process" aria-labelledby="process-title"><h2 id="process-title">${e(c.processTitle)}</h2><ol class="steps">${c.process.map(([title, time, text]) => `<li><h3>${e(title)}</h3><p class="time">${e(time)}</p><p>${e(text)}</p></li>`).join('')}</ol><p class="note">${e(c.processNote)}</p></section>
 
 <section class="section wrap case" id="example" aria-labelledby="case-title"><p class="label">${e(c.caseLabel)}</p><h2 id="case-title">${e(c.caseTitle)}</h2>
 <div class="case-body"><div class="prose">${c.caseText.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${reviews}" ${external} data-track="product_open">${e(c.caseLink)}</a></p></div><dl class="facts">${c.caseFacts.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div></section>
 
-<section class="section wrap split" id="experience" aria-labelledby="experience-title"><h2 id="experience-title">${e(c.expTitle)}</h2><dl class="experience">${c.experience.map(([company, text]) => `<div><dt>${e(company)}</dt><dd>${e(text)}</dd></div>`).join('')}</dl></section>
 
 <section class="section wrap split" id="about" aria-labelledby="about-title"><div class="about-intro"><h2 id="about-title">${e(c.aboutTitle)}</h2><img class="portrait" src="${prefix}assets/portrait-640.jpg" alt="${e(c.portraitAlt)}" width="640" height="800" loading="lazy" decoding="async"></div><div class="prose">${c.about.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${linkedin}" ${external} data-track="linkedin_open">${e(c.aboutLink)}</a></p></div></section>
 
