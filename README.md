@@ -44,7 +44,7 @@ Implementation references:
 
 Positioning: turning something that already works (a prototype/MVP/AI-built app, a team spreadsheet, an outgrown internal tool) into production software. The hero leads with the prototype case. Copy is first person, without decorative labels, numbered eyebrows or illustrative animations.
 
-Page order: hero (text only) → three starting situations → what usually needs work → three-step process (review, first production release, launch/handover) → Reviews Coach case study (text and facts, no screenshot) → professional experience (Revolut, PwC, Applause, ESA project at GMV; neutral descriptions, no internal details) → about (with portrait) → contact.
+Page order: hero (text only; companies named in one meta line) → three starting situations → three-step process (review, first release, launch) → Reviews Coach case study (one paragraph and facts) → about (with portrait) → contact. Copy is kept short: one or two sentences per block.
 
 EN pages use "Chris Pietrowicz", PL pages "Krzysztof Pietrowicz"; the privacy text keeps the legal name. Schema.org Person + ProfessionalService JSON-LD, hreflang and a sitemap with language alternates are generated. No content depends on JavaScript; the mobile menu falls back to a visible link row via noscript.
 
