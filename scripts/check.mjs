@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { content } from '../src/content.mjs';
+import { pages } from '../src/pages.mjs';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const localeSource = fs.readFileSync(path.join(root,'locale.js'),'utf8');
 function detect({saved=null, timezone='Europe/London', language='en-GB', protocol='https:'}={}) {
@@ -22,25 +23,58 @@ test('regional language detection, explicit preference and attribution links',()
  assert.equal(new URL(detect()).hash,'#work');
  assert.equal(detect({protocol:'file:'}),'');
 });
+function htmlFiles(dir) {
+ return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?htmlFiles(path.join(dir,entry.name)):entry.name==='index.html'?[path.join(dir,entry.name)]:[]);
+}
+const generated=['en','pl'].flatMap(lang=>htmlFiles(path.join(root,lang)).map(file=>({lang,file,html:fs.readFileSync(file,'utf8')})));
 test('both languages are complete static pages with valid local assets and real destinations',()=>{
  assert.deepEqual(Object.keys(content.pl).sort(),Object.keys(content.en).sort());
- for(const lang of ['en','pl']) {
-  const html=fs.readFileSync(path.join(root,lang,'index.html'),'utf8');
-  assert.ok(html.includes(`<html lang="${lang}">`));
-  assert.ok(!html.includes('undefined'));
-  assert.ok(!html.includes('YOUR-PROFILE'));
-  assert.ok(!html.includes('github.com/'));
-  assert.ok(!html.includes('src="locale.js"'));
+ for(const key of Object.keys(pages)) assert.deepEqual(Object.keys(pages[key].pl).sort(),Object.keys(pages[key].en).sort());
+ assert.equal(generated.length,2+2*Object.keys(pages).length);
+ for(const {lang,file,html} of generated) {
+  assert.ok(html.includes(`<html lang="${lang}">`),file);
+  assert.ok(!html.includes('undefined'),file);
+  assert.ok(!html.includes('github.com/'),file);
+  assert.ok(!html.includes('src="locale.js"'),file);
   for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
    const url=match[1];
    if (/^(https?:|mailto:)/.test(url)) continue;
    const localUrl=url.split(/[?#]/)[0];
-   const file=path.resolve(root,lang,localUrl.endsWith('/')?localUrl+'index.html':localUrl);
-   assert.ok(fs.existsSync(file),`Missing ${url} in ${lang}`);
+   const target=path.resolve(path.dirname(file),localUrl.endsWith('/')?localUrl+'index.html':localUrl);
+   assert.ok(fs.existsSync(target),`Missing ${url} in ${file}`);
   }
-  for(const match of html.matchAll(/href="#([^" ]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`));
+  for(const match of html.matchAll(/href="#([^" ]+)"/g)) assert.ok(html.includes(`id="${match[1]}"`),`#${match[1]} in ${file}`);
+  for(const match of html.matchAll(/href="\.\.\/#([^" ]+)"/g)) assert.ok(fs.readFileSync(path.join(root,lang,'index.html'),'utf8').includes(`id="${match[1]}"`));
+  assert.equal(html.match(/<h1[ >]/g).length,1,file);
   assert.ok(html.includes('https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/'));
-  assert.ok(html.includes('https://reviewscoach.com/'));
+  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  assert.ok(schema['@graph'].some(node=>node['@type']==='Person'));
+ }
+ for(const lang of ['en','pl']) assert.ok(fs.readFileSync(path.join(root,lang,'index.html'),'utf8').includes('https://reviewscoach.com/'));
+});
+test('every page has a unique title, description and canonical URL listed in the sitemap',()=>{
+ const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+ const titles=new Set(),descriptions=new Set();
+ for(const {file,html} of generated) {
+  const title=html.match(/<title>(.*?)<\/title>/)[1], description=html.match(/<meta name="description" content="(.*?)">/)[1], canonical=html.match(/<link rel="canonical" href="(.*?)">/)[1];
+  assert.ok(!titles.has(title),`Duplicate title ${title}`);titles.add(title);
+  assert.ok(!descriptions.has(description),`Duplicate description in ${file}`);descriptions.add(description);
+  assert.ok(title.length<=95,`Title too long in ${file}`);
+  assert.ok(description.length>=110&&description.length<=200,`Description length ${description.length} in ${file}`);
+  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`),`${canonical} not in sitemap`);
+  assert.ok(file.endsWith(path.join(...new URL(canonical).pathname.split('/').filter(Boolean),'index.html')),`Canonical mismatch in ${file}`);
+ }
+});
+test('service pages expose FAQ and breadcrumb structured data matching visible questions',()=>{
+ for(const key of Object.keys(pages)) for(const lang of ['en','pl']) {
+  const p=pages[key][lang];
+  const html=fs.readFileSync(path.join(root,lang,p.slug,'index.html'),'utf8');
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+  const faq=graph.find(node=>node['@type']==='FAQPage');
+  assert.equal(faq.mainEntity.length,p.faq.length);
+  for(const [question] of p.faq) assert.ok(html.includes(`<h3>${question.replaceAll('&','&amp;')}</h3>`),question);
+  assert.ok(graph.some(node=>node['@type']==='BreadcrumbList'));
+  assert.ok(graph.some(node=>node['@type']==='Service'));
  }
 });
 const analyticsSource=fs.readFileSync(path.join(root,'analytics.js'),'utf8');

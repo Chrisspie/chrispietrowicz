@@ -1,0 +1,19 @@
+# Krzysztof (Chris) Pietrowicz
+
+> Independent software engineer based in Warsaw, Poland, with 10+ years of experience, including production fintech systems at Revolut and PwC. Implements AI in companies and builds custom business software. Works remotely across Poland and Europe. Contact: krzysztof.pietrowicz@gmail.com
+
+## Services (English)
+- [AI implementation for your business](https://chrispietrowicz.com/en/ai-implementation/): I implement AI in small and mid-sized companies: document processing, workflow automation, assistants on your company data and integration with your systems. A pilot in 2–6 weeks.
+- [Custom software for your business](https://chrispietrowicz.com/en/custom-software-development/): I build custom web applications for businesses: internal tools that replace spreadsheets, customer portals, integrations and production-ready MVPs. One engineer from scope to deployment.
+- [Fintech software engineer](https://chrispietrowicz.com/en/fintech-software-engineer/): Software engineer with 10+ years of experience, including fintech systems at Revolut and PwC. Payment integrations, reconciliation, audit trails and reliable backends for fintech companies.
+
+## Usługi (polski)
+- [Wdrożenie AI w firmie](https://chrispietrowicz.com/pl/wdrozenie-ai/): Wdrażam AI w małych i średnich firmach: odczyt dokumentów, automatyzacja procesów, asystenci na danych firmy i integracja z Twoimi systemami. Pilot w 2–6 tygodni.
+- [Aplikacje dla firm na zamówienie](https://chrispietrowicz.com/pl/aplikacje-dla-firm/): Tworzę aplikacje webowe dla firm: narzędzia wewnętrzne zamiast Excela, panele klienta, integracje i MVP gotowe na produkcję. Jeden programista od zakresu po wdrożenie.
+- [Programista z doświadczeniem w fintechu](https://chrispietrowicz.com/pl/programista-fintech/): Programista z ponad 10-letnim doświadczeniem, w tym przy systemach fintech w Revolut i PwC. Integracje płatności, rozliczenia, audyt i niezawodny backend dla fintechów.
+
+## Example
+- [Reviews Coach](https://reviewscoach.com/): own product built end to end — Chrome extension, backend, dashboard, Google sign-in, AI integration and paid subscriptions.
+
+## Profile
+- [LinkedIn](https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/)
