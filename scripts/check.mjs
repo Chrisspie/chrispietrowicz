@@ -50,7 +50,19 @@ test('both languages are complete static pages with valid local assets and real 
   const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   assert.ok(schema['@graph'].some(node=>node['@type']==='Person'));
  }
- for(const lang of ['en','pl']) assert.ok(fs.readFileSync(path.join(root,lang,'index.html'),'utf8').includes('https://reviewscoach.com/'));
+});
+test('homepages separate team experience from independent projects',()=>{
+ for(const [file,lang] of [['index.html','en'],['en/index.html','en'],['pl/index.html','pl']]) {
+  const html=fs.readFileSync(path.join(root,file),'utf8');
+  const experience=html.match(/<section [^>]*id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const projects=html.match(/<section [^>]*id="projects"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(experience && projects,file);
+  assert.ok(experience.includes(content[lang].experienceIntro),file);
+  assert.deepEqual([...experience.matchAll(/<th scope="row">([^<]+)<\/th>/g)].map(m=>m[1]),content[lang].experience.map(([company])=>company),file);
+  assert.doesNotMatch(experience,/SolveIT|Reviews Coach/,file);
+  assert.match(projects,/SolveIT[\s\S]*id="example"[\s\S]*Reviews Coach/,file);
+  assert.match(projects,/href="https:\/\/reviewscoach\.com\/"[^>]*data-track="product_open"/,file);
+ }
 });
 test('every page has a unique title, description and canonical URL listed in the sitemap',()=>{
  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');

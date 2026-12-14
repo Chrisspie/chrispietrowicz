@@ -9,7 +9,7 @@ const email = 'krzysztof.pietrowicz@gmail.com';
 const booking = '';
 const linkedin = 'https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/';
 const reviews = 'https://reviewscoach.com/';
-const version = '20261213b';
+const version = '20261215a';
 const langs = ['pl', 'en'];
 const serviceKeys = Object.keys(pages);
 const today = new Date().toISOString().slice(0, 10);
@@ -106,9 +106,22 @@ function renderHome(lang, isRoot = false) {
 
 ${processSection(c)}
 
-<section class="section wrap split" id="experience" aria-labelledby="experience-title"><h2 id="experience-title"><span id="example"></span>${e(c.experienceTitle)}</h2><dl class="experience">${c.experience.map(([company, text]) => `<div><dt>${e(company)}</dt><dd>${e(text)}</dd></div>`).join('')}</dl></section>
+<section class="section wrap split" id="experience" aria-labelledby="experience-title">
+<div><h2 id="experience-title">${e(c.experienceTitle)}</h2><p class="section-intro">${e(c.experienceIntro)}</p></div>
+<table class="experience" aria-labelledby="experience-title">
+<thead><tr>${c.experienceHeaders.map(label => `<th scope="col">${e(label)}</th>`).join('')}</tr></thead>
+<tbody>${c.experience.map(([company, text]) => `<tr><th scope="row">${e(company)}</th><td>${e(text)}</td></tr>`).join('')}</tbody>
+</table></section>
 
-<section class="section wrap split" id="about" aria-labelledby="about-title"><div class="about-intro"><h2 id="about-title">${e(c.aboutTitle)}</h2><img class="portrait" src="${prefix}assets/portrait-640.jpg?v=${version}" alt="${e(c.portraitAlt)}" width="640" height="800" loading="lazy" decoding="async"></div><div class="prose">${c.about.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${linkedin}" ${external} data-track="linkedin_open">${e(c.aboutLink)}</a><span aria-hidden="true"> · </span><a class="text-link" href="${reviews}" ${external} data-track="product_open">Reviews Coach</a></p></div></section>`
+<section class="section wrap split" id="projects" aria-labelledby="projects-title">
+<h2 id="projects-title">${e(c.projectsTitle)}</h2>
+<div class="projects">
+<article><h3>${e(c.solveIT.title)}</h3><p>${e(c.solveIT.text)}</p></article>
+<article id="example"><h3>${e(c.reviewsCoach.title)}</h3><p>${e(c.reviewsCoach.text)}</p>
+<a class="text-link" href="${reviews}" ${external} data-track="product_open">${e(c.reviewsCoach.link)}</a></article>
+</div></section>
+
+<section class="section wrap split" id="about" aria-labelledby="about-title"><div class="about-intro"><h2 id="about-title">${e(c.aboutTitle)}</h2><img class="portrait" src="${prefix}assets/portrait-640.jpg?v=${version}" alt="${e(c.portraitAlt)}" width="640" height="800" loading="lazy" decoding="async"></div><div class="prose">${c.about.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${linkedin}" ${external} data-track="linkedin_open">${e(c.aboutLink)}</a></p></div></section>`
   });
 }
 
@@ -156,7 +169,8 @@ ${serviceKeys.map(key => `- [${pages[key].en.h1}](${serviceUrl(key, 'en')}): ${p
 ## Usługi (polski)
 ${serviceKeys.map(key => `- [${pages[key].pl.h1}](${serviceUrl(key, 'pl')}): ${pages[key].pl.description}`).join('\n')}
 
-## Example
+## Independent projects
+- ${content.en.solveIT.title}. ${content.en.solveIT.text}
 - [Reviews Coach](${reviews}): own product built end to end — Chrome extension, backend, dashboard, Google sign-in, AI integration and paid subscriptions.
 
 ## Profile

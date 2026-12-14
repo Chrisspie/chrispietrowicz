@@ -141,12 +141,16 @@ button { font: inherit; color: inherit; }
 .steps p:last-child { font-size: 16px; }
 .note { margin-top: 40px; padding: 18px 22px; background: var(--surface); border-radius: 10px; max-width: 46em; font-size: 16px; }
 
-/* Experience */
-.experience div { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.experience div:first-child { padding-top: 0; }
-.experience dt { font-weight: 650; }
-.experience dd { margin-top: 4px; color: var(--muted); }
-
+/* Professional experience and independent projects */
+.experience { width: 100%; border-collapse: collapse; text-align: left; }
+.experience th, .experience td { padding: 16px 0; vertical-align: top; border-bottom: 1px solid var(--line); }
+.experience th { font-weight: 650; }
+.experience th:first-child { padding-right: 24px; }
+.experience thead th { padding-block: 0 12px; font-size: 15px; }
+.experience td, .projects p { color: var(--muted); }
+.projects { display: grid; gap: 32px; }
+.projects h3 { font-size: 21px; margin-bottom: 12px; }
+.projects .text-link { display: inline-block; margin-top: 12px; }
 
 /* Contact */
 .contact { background: var(--contact-bg); color: var(--contact-ink); padding: 96px 0; }
@@ -186,7 +190,15 @@ button { font: inherit; color: inherit; }
   .steps, .faq { grid-template-columns: 1fr; }
   .split { grid-template-columns: 1fr; gap: 24px; }
   .split h2 { margin-bottom: 0; }
+  .section-intro { margin-top: 12px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
+}
+@media (max-width: 540px) {
+  .experience, .experience tbody { display: block; }
+  .experience thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .experience tr { display: grid; gap: 4px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+  .experience tr:first-child { padding-top: 0; }
+  .experience th, .experience td { padding: 0; border: 0; }
 }
 @media (max-width: 720px) {
   .wrap { padding-inline: 16px; }

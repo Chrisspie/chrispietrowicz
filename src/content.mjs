@@ -31,19 +31,30 @@ export const content = {
     ],
     processNote: 'Przegląd ma stałą cenę. Budowę wyceniam per wersja.',
 
-    experienceTitle: 'Doświadczenie z',
+    experienceTitle: 'Doświadczenie zawodowe',
+    experienceIntro: 'Od ponad 10 lat pracuję w zespołach tworzących oprogramowanie dla sektora finansowego, firm technologicznych i instytucji naukowych.',
+    experienceHeaders: ['Firma', 'Zakres pracy'],
     experience: [
-      ['Revolut', 'Zbudowałem narzędzia AI, które pomagają analitykom wykrywać podejrzane wzorce w transakcjach i przygotowywać raporty.'],
-      ['SolveIT', 'W ramach własnej firmy przeniosłem kalkulacje cen z Excela do aplikacji. Dystrybutorzy części samochodowych mogli przeliczać ceny setek tysięcy produktów w kilka sekund.'],
-      ['PwC', 'Zbudowałem narzędzie, które porównuje dane z wielu tabel i wskazuje transakcje do sprawdzenia według reguł ustalonych przez użytkownika.'],
-      ['Applause', 'Uprościłem pierwsze kroki nowych klientów na platformie do testowania oprogramowania. Dzięki temu rzadziej potrzebowali pomocy zespołu wsparcia.'],
-      ['ITMagination', 'Zintegrowałem aplikację bankową z systemem płatności kartowych i usługą wymiany walut.'],
-      ['GMV', 'Stworzyłem aplikację, z której naukowcy korzystają przy kalibracji zegarów atomowych na podstawie danych satelitarnych.']
+      ['Revolut', 'Automatyzacja procesów bankowych, integracje regulacyjne i wykorzystanie AI w analizie transakcji finansowych.'],
+      ['PwC', 'Systemy analizy ryzyka finansowego z konfigurowalnymi regułami wykrywania podejrzanych transakcji.'],
+      ['Applause', 'Rozwój platformy do testowania oprogramowania, automatyzacja obsługi nowych klientów i integracja z Jirą.'],
+      ['ITMAGINATION', 'Integracje bankowe z systemami płatności kartowych i wymiany walut.'],
+      ['GMV', 'Oprogramowanie naukowe do kalibracji zegarów atomowych na podstawie danych satelitarnych. Projekt dla ESA.']
     ],
+
+    projectsTitle: 'Własne projekty',
+    solveIT: {
+      title: 'SolveIT — system wyceny części samochodowych',
+      text: 'W ramach własnej firmy przeniosłem kalkulacje cen z Excela do dedykowanej aplikacji. Dystrybutorzy mogli przeliczać ceny setek tysięcy produktów w kilka sekund.'
+    },
+    reviewsCoach: {
+      title: 'Reviews Coach — asystent AI do obsługi opinii Google',
+      text: 'Mój autorski produkt dla lokalnych firm. Rozszerzenie Chrome wykorzystujące AI do przygotowywania odpowiedzi na opinie klientów w Google Maps.',
+      link: 'Zobacz Reviews Coach'
+    },
 
     aboutTitle: 'O mnie',
     about: [
-      'Programista z ponad 10-letnim doświadczeniem w fintechu, platformach B2B i oprogramowaniu naukowym.',
       'Pracujesz bezpośrednio ze mną: ustalam zakres, piszę kod i wdrażam. Bez pośredników.'
     ],
     aboutLink: 'Profil na LinkedIn',
@@ -90,19 +101,30 @@ export const content = {
     ],
     processNote: 'The review has a fixed price. The build is priced per release.',
 
-    experienceTitle: 'Experience with',
+    experienceTitle: 'Professional experience',
+    experienceIntro: 'For over 10 years, I’ve worked on teams building software for financial institutions, technology companies and research organisations.',
+    experienceHeaders: ['Company', 'Scope of work'],
     experience: [
-      ['Revolut', 'I built AI tools that help fraud analysts spot suspicious transaction patterns and prepare investigation reports.'],
-      ['SolveIT', 'At my own company, I turned pricing spreadsheets into an application for car parts distributors. They could recalculate prices for hundreds of thousands of products in seconds.'],
-      ['PwC', 'I built a tool that compares data across tables and flags transactions for review based on rules users can configure.'],
-      ['Applause', 'I redesigned how new customers got started on the software testing platform, so they needed less help from the support team.'],
-      ['ITMagination', 'I integrated a banking application with a card payment network and a currency exchange service.'],
-      ['GMV', 'I built an application that scientists use to calibrate atomic clocks with satellite data.']
+      ['Revolut', 'Banking process automation, regulatory integrations and AI tools for analysing financial transactions.'],
+      ['PwC', 'Financial risk analysis systems with configurable rules for detecting suspicious transactions.'],
+      ['Applause', 'Development of a software testing platform, automated customer onboarding and Jira integration.'],
+      ['ITMAGINATION', 'Integrations between banking applications, card payment systems and currency exchange services.'],
+      ['GMV', 'Scientific software for an ESA project to calibrate atomic clocks using satellite data.']
     ],
+
+    projectsTitle: 'My own projects',
+    solveIT: {
+      title: 'SolveIT — pricing software for car parts distributors',
+      text: 'At my own company, I moved pricing calculations from Excel into a custom application. Distributors could recalculate prices for hundreds of thousands of products in seconds.'
+    },
+    reviewsCoach: {
+      title: 'Reviews Coach — AI assistant for Google reviews',
+      text: 'I created this Chrome extension for local businesses. It uses AI to draft replies to customer reviews in Google Maps.',
+      link: 'Visit Reviews Coach'
+    },
 
     aboutTitle: 'About me',
     about: [
-      'Software engineer with 10+ years in fintech, B2B platforms and scientific software.',
       'You work with me directly: I scope, write the code and deploy. No handoffs.'
     ],
     aboutLink: 'LinkedIn profile',
