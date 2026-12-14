@@ -35,7 +35,7 @@ test('both languages are complete static pages with valid local assets and real 
   assert.ok(html.includes(`<html lang="${lang}">`),file);
   assert.ok(!html.includes('undefined'),file);
   assert.ok(!html.includes('github.com/'),file);
-  assert.ok(!html.includes('src="locale.js"'),file);
+  assert.doesNotMatch(html, /src="(?:\.\.\/)*locale\.js(?:\?[^"]*)?"/,file);
   for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
    const url=match[1];
    if (/^(https?:|mailto:)/.test(url)) continue;

@@ -6,7 +6,7 @@ export const content = {
     title: 'Wdrożenie AI i aplikacje dla firm | Krzysztof Pietrowicz, Warszawa',
     description: 'Wdrażam AI w firmach i tworzę aplikacje na zamówienie: automatyzacja dokumentów, narzędzia wewnętrzne, MVP i systemy fintech. Programista z 10+ latami doświadczenia (Revolut, PwC).',
     skip: 'Przejdź do treści', menu: 'Menu', navLabel: 'Nawigacja główna',
-    nav: ['Usługi', 'Przykład', 'O mnie', 'Kontakt'],
+    nav: ['Usługi', 'Doświadczenie', 'O mnie', 'Kontakt'],
     languageLabel: 'Język strony',
     hero: 'Wdrażam AI i buduję aplikacje dla firm.',
     lead: 'Automatyzacja pracy z dokumentami, narzędzia wewnętrzne zamiast Excela i prototypy doprowadzone do produkcji.',
@@ -31,17 +31,15 @@ export const content = {
     ],
     processNote: 'Przegląd ma stałą cenę. Budowę wyceniam per wersja.',
 
-    caseLabel: 'Przykład',
-    caseTitle: 'Reviews Coach: od pomysłu do płatnych subskrypcji',
-    caseText: [
-      'Mój własny produkt: rozszerzenie Chrome, które przygotowuje odpowiedzi na opinie w Google Maps. Zbudowałem całość sam.'
+    experienceTitle: 'Doświadczenie z',
+    experience: [
+      ['Revolut', 'Zbudowałem narzędzia AI, które pomagają analitykom wykrywać podejrzane wzorce w transakcjach i przygotowywać raporty.'],
+      ['SolveIT', 'W ramach własnej firmy przeniosłem kalkulacje cen z Excela do aplikacji. Dystrybutorzy części samochodowych mogli przeliczać ceny setek tysięcy produktów w kilka sekund.'],
+      ['PwC', 'Zbudowałem narzędzie, które porównuje dane z wielu tabel i wskazuje transakcje do sprawdzenia według reguł ustalonych przez użytkownika.'],
+      ['Applause', 'Uprościłem pierwsze kroki nowych klientów na platformie do testowania oprogramowania. Dzięki temu rzadziej potrzebowali pomocy zespołu wsparcia.'],
+      ['ITMagination', 'Zintegrowałem aplikację bankową z systemem płatności kartowych i usługą wymiany walut.'],
+      ['GMV', 'Stworzyłem aplikację, z której naukowcy korzystają przy kalibracji zegarów atomowych na podstawie danych satelitarnych.']
     ],
-    caseFacts: [
-      ['Logowanie', 'Google OAuth'],
-      ['Płatności', 'Trial i plan Pro'],
-      ['AI', 'Klucze tylko na backendzie']
-    ],
-    caseLink: 'Zobacz reviewscoach.com',
 
     aboutTitle: 'O mnie',
     about: [
@@ -67,7 +65,7 @@ export const content = {
     title: 'AI implementation & custom software for businesses | Chris Pietrowicz',
     description: 'I implement AI in companies and build custom business software: document automation, internal tools, MVPs and fintech systems. Software engineer with 10+ years (Revolut, PwC).',
     skip: 'Skip to content', menu: 'Menu', navLabel: 'Main navigation',
-    nav: ['Services', 'Example', 'About', 'Contact'],
+    nav: ['Services', 'Experience', 'About', 'Contact'],
     languageLabel: 'Website language',
     hero: 'I implement AI and build software for businesses.',
     lead: 'Document automation, internal tools that replace spreadsheets, and prototypes taken to production.',
@@ -92,17 +90,15 @@ export const content = {
     ],
     processNote: 'The review has a fixed price. The build is priced per release.',
 
-    caseLabel: 'Example',
-    caseTitle: 'Reviews Coach: from idea to paid subscriptions',
-    caseText: [
-      'My own product: a Chrome extension that drafts replies to Google Maps reviews. I built all of it myself.'
+    experienceTitle: 'Experience with',
+    experience: [
+      ['Revolut', 'I built AI tools that help fraud analysts spot suspicious transaction patterns and prepare investigation reports.'],
+      ['SolveIT', 'At my own company, I turned pricing spreadsheets into an application for car parts distributors. They could recalculate prices for hundreds of thousands of products in seconds.'],
+      ['PwC', 'I built a tool that compares data across tables and flags transactions for review based on rules users can configure.'],
+      ['Applause', 'I redesigned how new customers got started on the software testing platform, so they needed less help from the support team.'],
+      ['ITMagination', 'I integrated a banking application with a card payment network and a currency exchange service.'],
+      ['GMV', 'I built an application that scientists use to calibrate atomic clocks with satellite data.']
     ],
-    caseFacts: [
-      ['Sign-in', 'Google OAuth'],
-      ['Payments', 'Free trial and Pro plan'],
-      ['AI', 'Keys on the backend only']
-    ],
-    caseLink: 'Visit reviewscoach.com',
 
     aboutTitle: 'About me',
     about: [

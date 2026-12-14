@@ -9,7 +9,7 @@ const email = 'krzysztof.pietrowicz@gmail.com';
 const booking = '';
 const linkedin = 'https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/';
 const reviews = 'https://reviewscoach.com/';
-const version = '20261210a';
+const version = '20261213b';
 const langs = ['pl', 'en'];
 const serviceKeys = Object.keys(pages);
 const today = new Date().toISOString().slice(0, 10);
@@ -57,7 +57,7 @@ function serviceSchema(c, p, lang, url) {
 // Shared page shell. prefix: path back to the site root; home: path back to this language's home page.
 function layout({lang, c, url, title, description, alternates, prefix, home, isHome, isRoot = false, schema, body}) {
   const mail = `mailto:${email}?subject=${encodeURIComponent(c.mailSubject)}&body=${encodeURIComponent(c.mailBody)}`;
-  const ids = ['services', 'example', 'about', 'contact'];
+  const ids = ['services', 'experience', 'about', 'contact'];
   return `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -66,7 +66,7 @@ function layout({lang, c, url, title, description, alternates, prefix, home, isH
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="pl" href="${alternates.pl}"><link rel="alternate" hreflang="en" href="${alternates.en}"><link rel="alternate" hreflang="x-default" href="${isHome ? site : alternates.en}">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${url}"><meta property="og:locale" content="${lang === 'pl' ? 'pl_PL' : 'en_GB'}"><meta property="og:image" content="${site}assets/og-${lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">${isRoot ? '<script src="locale.js"></script>' : ''}
+<link rel="icon" href="${prefix}assets/favicon.svg?v=${version}" type="image/svg+xml">${isRoot ? `<script src="locale.js?v=${version}"></script>` : ''}
 <link rel="stylesheet" href="${prefix}styles.css?v=${version}"><script src="${prefix}analytics.js?v=${version}" defer></script><script src="${prefix}script.js?v=${version}" defer></script>
 <noscript><style>@media (max-width:720px){.menu-toggle{display:none!important}.header-inner{height:auto;flex-wrap:wrap;padding-block:12px}#navigation{display:flex;position:static;flex-direction:row;flex-wrap:wrap;gap:4px 16px;padding:0;border:0;order:3;width:100%}#navigation a{padding:4px 0;font-size:15px}}</style></noscript>
 <script type="application/ld+json">${schema}</script>
@@ -106,10 +106,9 @@ function renderHome(lang, isRoot = false) {
 
 ${processSection(c)}
 
-<section class="section wrap case" id="example" aria-labelledby="case-title"><p class="label">${e(c.caseLabel)}</p><h2 id="case-title">${e(c.caseTitle)}</h2>
-<div class="case-body"><div class="prose">${c.caseText.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${reviews}" ${external} data-track="product_open">${e(c.caseLink)}</a></p></div><dl class="facts">${c.caseFacts.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl></div></section>
+<section class="section wrap split" id="experience" aria-labelledby="experience-title"><h2 id="experience-title"><span id="example"></span>${e(c.experienceTitle)}</h2><dl class="experience">${c.experience.map(([company, text]) => `<div><dt>${e(company)}</dt><dd>${e(text)}</dd></div>`).join('')}</dl></section>
 
-<section class="section wrap split" id="about" aria-labelledby="about-title"><div class="about-intro"><h2 id="about-title">${e(c.aboutTitle)}</h2><img class="portrait" src="${prefix}assets/portrait-640.jpg" alt="${e(c.portraitAlt)}" width="640" height="800" loading="lazy" decoding="async"></div><div class="prose">${c.about.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${linkedin}" ${external} data-track="linkedin_open">${e(c.aboutLink)}</a></p></div></section>`
+<section class="section wrap split" id="about" aria-labelledby="about-title"><div class="about-intro"><h2 id="about-title">${e(c.aboutTitle)}</h2><img class="portrait" src="${prefix}assets/portrait-640.jpg?v=${version}" alt="${e(c.portraitAlt)}" width="640" height="800" loading="lazy" decoding="async"></div><div class="prose">${c.about.map(p => `<p>${e(p)}</p>`).join('')}<p><a class="text-link" href="${linkedin}" ${external} data-track="linkedin_open">${e(c.aboutLink)}</a><span aria-hidden="true"> · </span><a class="text-link" href="${reviews}" ${external} data-track="product_open">Reviews Coach</a></p></div></section>`
   });
 }
 
