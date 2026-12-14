@@ -12,7 +12,8 @@
 - [Aplikacje dla firm na zamówienie](https://chrispietrowicz.com/pl/aplikacje-dla-firm/): Tworzę aplikacje webowe dla firm: narzędzia wewnętrzne zamiast Excela, panele klienta, integracje i MVP gotowe na produkcję. Jeden programista od zakresu po wdrożenie.
 - [Programista z doświadczeniem w fintechu](https://chrispietrowicz.com/pl/programista-fintech/): Programista z ponad 10-letnim doświadczeniem, w tym przy systemach fintech w Revolut i PwC. Integracje płatności, rozliczenia, audyt i niezawodny backend dla fintechów.
 
-## Example
+## Independent projects
+- SolveIT — pricing software for car parts distributors. At my own company, I moved pricing calculations from Excel into a custom application. Distributors could recalculate prices for hundreds of thousands of products in seconds.
 - [Reviews Coach](https://reviewscoach.com/): own product built end to end — Chrome extension, backend, dashboard, Google sign-in, AI integration and paid subscriptions.
 
 ## Profile
