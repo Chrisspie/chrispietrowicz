@@ -2,6 +2,69 @@
 // slug: URL path under /pl/ or /en/. title/description: what Google shows.
 // h1 and the first sentence carry the phrase people type; the rest stays short and concrete.
 export const pages = {
+  agency: {
+    pl: {
+      slug: 'jak-zalozyc-agencje-ai',
+      title: 'Jak założyć agencję AI z partnerem technicznym? | Krzysztof Pietrowicz',
+      description: 'Masz pomysł na agencję usługową wspieraną przez AI? Jako partner techniczny zbuduję system do obsługi zleceń. Możemy też porozmawiać o roli wspólnika i CTO.',
+      serviceType: 'Partner techniczny dla założycieli agencji AI',
+      h1: 'Partner techniczny dla Twojej agencji AI',
+      lead: 'Masz pomysł na usługę i wiesz, komu ją sprzedać. Ja zaprojektuję i zbuduję narzędzia AI, dzięki którym zrealizujesz zlecenia. Jeśli szukasz wspólnika technicznego, porozmawiajmy o tym, czy mógłbym zostać Twoim CTO.',
+      itemsTitle: 'Jak założyć agencję AI bez doświadczenia w IT?',
+      items: [
+        'Wybierz jedną usługę. Jeśli znasz rynek nieruchomości, możesz zaproponować biurom pośrednictwa przygotowanie ogłoszeń na kilka portali.',
+        'Pokaż mi, co zwykle dostajesz od agenta i jak wygląda dobre ogłoszenie. Na tej podstawie ustalimy, co AI może przygotować i co zawsze chcesz sprawdzić osobiście.',
+        'Buduję pierwszą wersję narzędzia. Agent przesyła notatkę głosową i plan mieszkania, a Ty dostajesz szkice opisów i listę pytań do agenta.',
+        'Robimy próbę. Jeśli agent podał inny metraż niż na planie, system powinien wskazać rozbieżność. Takie przypadki zamieniam w testy.',
+        'Liczymy czas na uzgodnienia i poprawki oraz koszt AI przy jednym ogłoszeniu. Dzięki temu możesz wycenić miesięczny pakiet i pokazać biuru gotowy przykład.',
+        'Kiedy wiesz już, że klienci chcą zamawiać usługę, rozbudowuję system o kolejne funkcje, np. przyjmowanie zleceń i zatwierdzanie tekstów przez biuro.'
+      ],
+      why: [
+        'Biorę odpowiedzialność za decyzje techniczne, sam piszę kod i uruchamiam narzędzia dla Twojej agencji.',
+        'Zbudowałem Reviews Coach. AI przygotowuje odpowiedzi na opinie w Google, a właściciel firmy decyduje, co opublikować.',
+        'W swojej firmie SolveIT przeniosłem zasady wyceny części samochodowych z arkuszy Excel do aplikacji dla dystrybutorów.'
+      ],
+      faq: [
+        ['Czy możesz dołączyć do agencji jako wspólnik techniczny i CTO?', 'Jestem otwarty na taką rozmowę. Ty odpowiadasz za ofertę, sprzedaż i relacje z klientami. Ja mogę wziąć na siebie budowę i rozwój całego systemu. Na początek omówmy Twój pomysł, podział obowiązków i to, ile czasu każde z nas może poświęcić na wspólną firmę.'],
+        ['Za co klient płaci takiej agencji?', 'Jeśli znasz rynek nieruchomości, możesz na przykład sprzedawać biurom pośrednictwa pakiet dziesięciu ogłoszeń miesięcznie. Zbuduję narzędzie, które z notatek agentów przygotuje opisy i wskaże brakujące dane. Ty potwierdzisz szczegóły i oddasz teksty gotowe do publikacji.'],
+        ['Czy muszę umieć programować albo znać narzędzia AI?', 'Nie. Pokaż mi przykład dobrze wykonanej pracy i powiedz, jakie błędy od razu rzucają Ci się w oczy. Ja dobiorę narzędzia, połączę je i pokażę Ci, jak z nich korzystać.'],
+        ['Jak założyć agencję AI, jeśli nie mam jeszcze klientów?', 'Opowiedz mi, komu chcesz pomóc i co ta osoba ma od Ciebie dostać. Razem wybierzemy jedno przykładowe zlecenie. Mogę zbudować prototyp, który pokażesz potencjalnym klientom, żeby sprawdzić, czy chcą kupić taką usługę.'],
+        ['Od czego zależy koszt realizacji pomysłu?', 'Duże znaczenie ma to, jakie materiały dostajesz od klientów i z jakimi narzędziami trzeba połączyć AI. Na przykładzie jednego zlecenia oszacujemy nakład pracy, a osobno koszty działania systemu przy planowanej liczbie klientów.'],
+        ['Czy możesz pomóc, jeśli już prowadzę agencję?', 'Tak. Wybierzmy jedną usługę, którą już sprzedajesz. Na wcześniejszym zleceniu porównamy czas pracy i jakość wyniku przed wprowadzeniem AI i po nim.']
+      ]
+    },
+    en: {
+      slug: 'how-to-start-an-ai-agency',
+      title: 'How to start an AI agency with a technical partner | Chris Pietrowicz',
+      description: 'Have an idea for an AI-powered service agency? I can be the technical partner who builds it. I’m also open to discussing a technical co-founder and CTO role.',
+      serviceType: 'Technical partner for AI agency founders',
+      h1: 'A technical partner for your AI agency',
+      lead: 'You have a service in mind and know who would buy it. I’ll design and build the AI tools you need to deliver the work. If you’re looking for a technical co-founder to take on the CTO role, let’s talk.',
+      itemsTitle: 'How do you start an AI agency without a tech background?',
+      items: [
+        'Pick one service. If you know real estate, you could offer to write listings for several property websites on behalf of local estate agents.',
+        'Show me what an agent typically sends you and what a good listing looks like. We’ll decide which parts AI can do and which details you always want to check yourself.',
+        'I build a first version. An agent sends in a voice note and a floor plan. You get draft listings and a list of questions for the agent.',
+        'We try it out. If the floor area in the voice note differs from the floor plan, the tool should flag it. I turn cases like this into tests.',
+        'We measure the time spent on follow-up questions and edits, plus the AI cost per listing. You can now price a monthly package and show an agent a finished example.',
+        'Once you know clients want the service, I can add features like a place for agents to submit new jobs and approve listings.'
+      ],
+      why: [
+        'I make the technical decisions, write the code and get the tools running for your agency.',
+        'I built Reviews Coach. AI drafts replies to Google reviews and the business owner decides what to publish.',
+        'At my own company, SolveIT, I turned the pricing rules in Excel spreadsheets into an application for car parts distributors.'
+      ],
+      faq: [
+        ['Would you join my agency as a technical co-founder and CTO?', 'I’m open to discussing it. You’d shape the offer, sell the service and manage client relationships. I could take responsibility for building and running the entire system. We’d start by discussing your idea, how to divide the work and how much time each of us can commit.'],
+        ['What would clients pay my agency for?', 'If you know real estate, for example, you could offer estate agents a package of ten property listings a month. I’d build a tool that drafts descriptions from their notes and flags missing details. You’d confirm the facts and deliver copy ready to publish.'],
+        ['Do I need to know how to code or use AI tools?', 'No. Show me an example of good work and tell me which mistakes you’d spot right away. I’ll choose the tools, connect them and show you how to use them.'],
+        ['How do I start an AI agency if I have no clients yet?', 'Tell me who you want to help and what you’d deliver. We’ll pick a sample job together. I can build a prototype you can show prospective clients to find out if they’d buy the service.'],
+        ['What affects the cost of building my idea?', 'A lot depends on the materials clients send you and the tools the AI needs to work with. We’ll use a sample job to estimate the work involved, then look separately at running costs for the number of clients you expect.'],
+        ['Can you help if I already run an agency?', 'Yes. We’ll pick a service you already sell and run a past job through the new tools. That lets us compare the time spent and the quality of the work with and without AI.']
+      ]
+    }
+  },
+
   ai: {
     pl: {
       slug: 'wdrozenie-ai',

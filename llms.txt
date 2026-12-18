@@ -1,13 +1,18 @@
 # Krzysztof (Chris) Pietrowicz
 
-> Independent software engineer based in Warsaw, Poland, with 10+ years of experience, including production fintech systems at Revolut and PwC. Implements AI in companies and builds custom business software. Works remotely across Poland and Europe. Contact: krzysztof.pietrowicz@gmail.com
+> Technical partner for founders starting an AI-powered service agency in an industry they know. Chris designs, builds and runs the software that delivers client work. He is open to joining as a technical co-founder and CTO. Based in Warsaw, with over a decade of software experience including Revolut and PwC. Works remotely across Poland and Europe. Contact: krzysztof.pietrowicz@gmail.com
+
+- [Technical partner for AI agencies](https://chrispietrowicz.com/en/)
+- [Partner techniczny i CTO dla agencji AI](https://chrispietrowicz.com/pl/)
 
 ## Services (English)
+- [A technical partner for your AI agency](https://chrispietrowicz.com/en/how-to-start-an-ai-agency/): Have an idea for an AI-powered service agency? I can be the technical partner who builds it. I’m also open to discussing a technical co-founder and CTO role.
 - [AI implementation for your business](https://chrispietrowicz.com/en/ai-implementation/): I implement AI in small and mid-sized companies: document processing, workflow automation, assistants on your company data and integration with your systems. A pilot in 2–6 weeks.
 - [Custom software for your business](https://chrispietrowicz.com/en/custom-software-development/): I build custom web applications for businesses: internal tools that replace spreadsheets, customer portals, integrations and production-ready MVPs. One engineer from scope to deployment.
 - [Fintech software engineer](https://chrispietrowicz.com/en/fintech-software-engineer/): Software engineer with 10+ years of experience, including fintech systems at Revolut and PwC. Payment integrations, reconciliation, audit trails and reliable backends for fintech companies.
 
 ## Usługi (polski)
+- [Partner techniczny dla Twojej agencji AI](https://chrispietrowicz.com/pl/jak-zalozyc-agencje-ai/): Masz pomysł na agencję usługową wspieraną przez AI? Jako partner techniczny zbuduję system do obsługi zleceń. Możemy też porozmawiać o roli wspólnika i CTO.
 - [Wdrożenie AI w firmie](https://chrispietrowicz.com/pl/wdrozenie-ai/): Wdrażam AI w małych i średnich firmach: odczyt dokumentów, automatyzacja procesów, asystenci na danych firmy i integracja z Twoimi systemami. Pilot w 2–6 tygodni.
 - [Aplikacje dla firm na zamówienie](https://chrispietrowicz.com/pl/aplikacje-dla-firm/): Tworzę aplikacje webowe dla firm: narzędzia wewnętrzne zamiast Excela, panele klienta, integracje i MVP gotowe na produkcję. Jeden programista od zakresu po wdrożenie.
 - [Programista z doświadczeniem w fintechu](https://chrispietrowicz.com/pl/programista-fintech/): Programista z ponad 10-letnim doświadczeniem, w tym przy systemach fintech w Revolut i PwC. Integracje płatności, rozliczenia, audyt i niezawodny backend dla fintechów.
