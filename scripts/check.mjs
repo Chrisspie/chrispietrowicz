@@ -27,15 +27,22 @@ function htmlFiles(dir) {
  return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?htmlFiles(path.join(dir,entry.name)):entry.name==='index.html'?[path.join(dir,entry.name)]:[]);
 }
 const generated=['en','pl'].flatMap(lang=>htmlFiles(path.join(root,lang)).map(file=>({lang,file,html:fs.readFileSync(file,'utf8')})));
+const entry={lang:'en',file:path.join(root,'index.html'),html:fs.readFileSync(path.join(root,'index.html'),'utf8')};
+const homes=[entry,...generated.filter(({file,lang})=>file===path.join(root,lang,'index.html'))];
+const graphOf=html=>JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+const mainOf=html=>html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const agencyUrl=lang=>`https://chrispietrowicz.com/${lang}/${pages.agency[lang].slug}/`;
 test('both languages are complete static pages with valid local assets and real destinations',()=>{
  assert.deepEqual(Object.keys(content.pl).sort(),Object.keys(content.en).sort());
  for(const key of Object.keys(pages)) assert.deepEqual(Object.keys(pages[key].pl).sort(),Object.keys(pages[key].en).sort());
  assert.equal(generated.length,2+2*Object.keys(pages).length);
- for(const {lang,file,html} of generated) {
+ assert.equal(homes.length,3);
+ for(const {lang,file,html} of [entry,...generated]) {
   assert.ok(html.includes(`<html lang="${lang}">`),file);
   assert.ok(!html.includes('undefined'),file);
   assert.ok(!html.includes('github.com/'),file);
-  assert.doesNotMatch(html, /src="(?:\.\.\/)*locale\.js(?:\?[^"]*)?"/,file);
+  assert.equal(/src="(?:\.\.\/)*locale\.js(?:\?[^"]*)?"/.test(html),file===entry.file,file);
   for(const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
    const url=match[1];
    if (/^(https?:|mailto:)/.test(url)) continue;
@@ -47,13 +54,71 @@ test('both languages are complete static pages with valid local assets and real 
   for(const match of html.matchAll(/href="\.\.\/#([^" ]+)"/g)) assert.ok(fs.readFileSync(path.join(root,lang,'index.html'),'utf8').includes(`id="${match[1]}"`));
   assert.equal(html.match(/<h1[ >]/g).length,1,file);
   assert.ok(html.includes('https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/'));
-  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-  assert.ok(schema['@graph'].some(node=>node['@type']==='Person'));
+  const image=new URL(html.match(/<meta property="og:image" content="([^"]+)"/)[1]);
+  assert.ok(fs.existsSync(path.join(root,image.pathname)),image.href);
+  assert.ok(graphOf(html).some(node=>node['@type']==='Person'));
+ }
+});
+test('agency pages are linked from the main content, lead the offer catalogue and reference both languages',()=>{
+ const llms=fs.readFileSync(path.join(root,'llms.txt'),'utf8');
+ for(const {lang,file,html} of homes) {
+  const canonical=html.match(/<link rel="canonical" href="(.*?)">/)[1];
+  const links=[...mainOf(html).matchAll(/<a\b[^>]*href="([^"]+)"/g)];
+  assert.ok(links.some(([,href])=>new URL(href,canonical).href===agencyUrl(lang)),file);
+  const service=graphOf(html).find(node=>node['@type']==='ProfessionalService');
+  assert.equal(service.hasOfferCatalog.itemListElement[0].itemOffered.url,agencyUrl(lang),file);
+ }
+ for(const lang of ['en','pl']) {
+  const html=fs.readFileSync(path.join(root,lang,pages.agency[lang].slug,'index.html'),'utf8');
+  for(const other of ['en','pl']) assert.ok(html.includes(`<link rel="alternate" hreflang="${other}" href="${agencyUrl(other)}"`),agencyUrl(lang));
+  assert.ok(llms.includes(agencyUrl(lang)),agencyUrl(lang));
+ }
+});
+test('homepages publish visible agency FAQs in their own language',()=>{
+ for(const {lang,file,html} of homes) {
+  const faq=graphOf(html).find(node=>node['@type']==='FAQPage');
+  assert.ok(faq?.mainEntity.length,file);
+  for(const {name,acceptedAnswer} of faq.mainEntity) {
+   assert.ok(pages.agency[lang].faq.some(([q,a])=>q===name && a===acceptedAnswer.text),file);
+   assert.ok(html.includes(`<summary>${escapeText(name)}</summary>`) && html.includes(`<p>${escapeText(acceptedAnswer.text)}</p>`),name);
+  }
+ }
+});
+test('homepages include each industry brief, team and pilot in the static HTML',()=>{
+ assert.equal(content.pl.examples.length,content.en.examples.length);
+ for(const {lang,file,html} of homes) {
+  const c=content[lang];
+  const examples=mainOf(html).match(/<section [^>]*id="examples"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(examples,file);
+  assert.equal((examples.match(/<article /g)??[]).length,c.examples.length,file);
+  for(const [i,{name,brief,team,pilot}] of c.examples.entries()) {
+   assert.ok(examples.includes(`aria-controls="panel-${i}">${escapeText(name)}</button>`),file);
+   const panel=examples.split(`id="panel-${i}">`)[1]?.split('</article>')[0];
+   assert.ok(panel?.includes(escapeText(brief)) && panel.includes(escapeText(pilot)),file);
+   for(const [role,task] of team) {
+    assert.ok(panel.includes(escapeText(role)) && panel.includes(escapeText(task)),file);
+   }
+  }
+ }
+});
+test('partnership enquiries include the CTO role and a localised email draft, separate from software projects',()=>{
+ for(const page of [entry,...generated]) {
+  const {lang,file,html}=page;
+  const agency=homes.includes(page) || path.basename(path.dirname(file))===pages.agency[lang].slug;
+  const contact=agency?content[lang]:content[lang].projectContact;
+  if(agency) assert.match(mainOf(html),/\bCTO\b/,file);
+  const drafts=[...html.matchAll(/href="(mailto:[^"?]+\?[^"]+)"/g)];
+  assert.ok(drafts.length,file);
+  for(const [,href] of drafts) {
+   const params=new URL(href.replaceAll('&amp;','&')).searchParams;
+   assert.equal(params.get('subject'),contact.mailSubject,file);
+   assert.equal(params.get('body'),contact.mailBody,file);
+   assert.equal(/\bAI\b/.test(params.get('subject')),agency,file);
+  }
  }
 });
 test('homepages separate team experience from independent projects',()=>{
- for(const [file,lang] of [['index.html','en'],['en/index.html','en'],['pl/index.html','pl']]) {
-  const html=fs.readFileSync(path.join(root,file),'utf8');
+ for(const {lang,file,html} of homes) {
   const experience=html.match(/<section [^>]*id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   const projects=html.match(/<section [^>]*id="projects"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(experience && projects,file);
@@ -61,6 +126,8 @@ test('homepages separate team experience from independent projects',()=>{
   assert.deepEqual([...experience.matchAll(/<th scope="row">([^<]+)<\/th>/g)].map(m=>m[1]),content[lang].experience.map(([company])=>company),file);
   assert.doesNotMatch(experience,/SolveIT|Reviews Coach/,file);
   assert.match(projects,/SolveIT[\s\S]*id="example"[\s\S]*Reviews Coach/,file);
+  assert.ok(projects.includes(escapeText(content[lang].solveIT.title)),file);
+  assert.ok(projects.includes(escapeText(content[lang].solveIT.result)),file);
   assert.match(projects,/href="https:\/\/reviewscoach\.com\/"[^>]*data-track="product_open"/,file);
  }
 });
@@ -81,10 +148,10 @@ test('service pages expose FAQ and breadcrumb structured data matching visible q
  for(const key of Object.keys(pages)) for(const lang of ['en','pl']) {
   const p=pages[key][lang];
   const html=fs.readFileSync(path.join(root,lang,p.slug,'index.html'),'utf8');
-  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])['@graph'];
+  const graph=graphOf(html);
   const faq=graph.find(node=>node['@type']==='FAQPage');
   assert.equal(faq.mainEntity.length,p.faq.length);
-  for(const [question] of p.faq) assert.ok(html.includes(`<h3>${question.replaceAll('&','&amp;')}</h3>`),question);
+  for(const [question] of p.faq) assert.ok(html.includes(`<h3>${escapeText(question)}</h3>`),question);
   assert.ok(graph.some(node=>node['@type']==='BreadcrumbList'));
   assert.ok(graph.some(node=>node['@type']==='Service'));
  }
