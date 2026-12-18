@@ -84,7 +84,24 @@ test('homepages publish visible agency FAQs in their own language',()=>{
   }
  }
 });
-test('agency enquiries include the CTO option and a localised email draft, separate from software projects',()=>{
+test('homepages include each industry brief, team and pilot in the static HTML',()=>{
+ assert.equal(content.pl.examples.length,content.en.examples.length);
+ for(const {lang,file,html} of homes) {
+  const c=content[lang];
+  const examples=mainOf(html).match(/<section [^>]*id="examples"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(examples,file);
+  assert.equal((examples.match(/<article /g)??[]).length,c.examples.length,file);
+  for(const [i,{name,brief,team,pilot}] of c.examples.entries()) {
+   assert.ok(examples.includes(`aria-controls="panel-${i}">${escapeText(name)}</button>`),file);
+   const panel=examples.split(`id="panel-${i}">`)[1]?.split('</article>')[0];
+   assert.ok(panel?.includes(escapeText(brief)) && panel.includes(escapeText(pilot)),file);
+   for(const [role,task] of team) {
+    assert.ok(panel.includes(escapeText(role)) && panel.includes(escapeText(task)),file);
+   }
+  }
+ }
+});
+test('partnership enquiries include the CTO role and a localised email draft, separate from software projects',()=>{
  for(const page of [entry,...generated]) {
   const {lang,file,html}=page;
   const agency=homes.includes(page) || path.basename(path.dirname(file))===pages.agency[lang].slug;
@@ -109,6 +126,8 @@ test('homepages separate team experience from independent projects',()=>{
   assert.deepEqual([...experience.matchAll(/<th scope="row">([^<]+)<\/th>/g)].map(m=>m[1]),content[lang].experience.map(([company])=>company),file);
   assert.doesNotMatch(experience,/SolveIT|Reviews Coach/,file);
   assert.match(projects,/SolveIT[\s\S]*id="example"[\s\S]*Reviews Coach/,file);
+  assert.ok(projects.includes(escapeText(content[lang].solveIT.title)),file);
+  assert.ok(projects.includes(escapeText(content[lang].solveIT.result)),file);
   assert.match(projects,/href="https:\/\/reviewscoach\.com\/"[^>]*data-track="product_open"/,file);
  }
 });

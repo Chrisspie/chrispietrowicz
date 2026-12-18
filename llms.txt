@@ -1,25 +1,25 @@
 # Krzysztof (Chris) Pietrowicz
 
-> Technical partner for founders starting an AI-powered service agency in an industry they know. Chris designs, builds and runs the software that delivers client work. He is open to joining as a technical co-founder and CTO. Based in Warsaw, with over a decade of software experience including Revolut and PwC. Works remotely across Poland and Europe. Contact: krzysztof.pietrowicz@gmail.com
+> Technical co-founder and CTO for people who want to start an AI-powered business in an industry they know. Chris builds software and AI agents to handle tasks such as responding to enquiries, preparing quotes and delivering client work. He and his co-founder test the idea with a potential customer before starting a company. Based in Warsaw, with over a decade of software experience including Revolut and PwC. Works remotely across Poland and Europe. Contact: krzysztof.pietrowicz@gmail.com
 
-- [Technical partner for AI agencies](https://chrispietrowicz.com/en/)
-- [Partner techniczny i CTO dla agencji AI](https://chrispietrowicz.com/pl/)
+- [Technical co-founder and CTO for an AI-powered business](https://chrispietrowicz.com/en/)
+- [Wspólnik techniczny i CTO do firmy opartej na AI](https://chrispietrowicz.com/pl/)
 
 ## Services (English)
-- [A technical partner for your AI agency](https://chrispietrowicz.com/en/how-to-start-an-ai-agency/): Have an idea for an AI-powered service agency? I can be the technical partner who builds it. I’m also open to discussing a technical co-founder and CTO role.
-- [AI implementation for your business](https://chrispietrowicz.com/en/ai-implementation/): I implement AI in small and mid-sized companies: document processing, workflow automation, assistants on your company data and integration with your systems. A pilot in 2–6 weeks.
-- [Custom software for your business](https://chrispietrowicz.com/en/custom-software-development/): I build custom web applications for businesses: internal tools that replace spreadsheets, customer portals, integrations and production-ready MVPs. One engineer from scope to deployment.
-- [Fintech software engineer](https://chrispietrowicz.com/en/fintech-software-engineer/): Software engineer with 10+ years of experience, including fintech systems at Revolut and PwC. Payment integrations, reconciliation, audit trails and reliable backends for fintech companies.
+- [How do you start an AI agency in your industry?](https://chrispietrowicz.com/en/how-to-start-an-ai-agency/): Start an AI agency in an industry you know. As your technical co-founder and CTO, I’ll build the team of AI agents that helps you deliver client work.
+- [AI implementation for your business](https://chrispietrowicz.com/en/ai-implementation/): I build AI agents for businesses and connect them to email, documents and sales systems. An agent drafts the quote and you decide when to send it.
+- [Custom software for your business](https://chrispietrowicz.com/en/custom-software-development/): I build custom business software, from a first working product to a customer portal. I connect AI agents to payments, documents and the tools your team uses.
+- [Fintech software engineer](https://chrispietrowicz.com/en/fintech-software-engineer/): I build payment and reconciliation systems and AI agents that help investigate discrepancies. I have over a decade of software experience, including Revolut and PwC.
 
 ## Usługi (polski)
-- [Partner techniczny dla Twojej agencji AI](https://chrispietrowicz.com/pl/jak-zalozyc-agencje-ai/): Masz pomysł na agencję usługową wspieraną przez AI? Jako partner techniczny zbuduję system do obsługi zleceń. Możemy też porozmawiać o roli wspólnika i CTO.
-- [Wdrożenie AI w firmie](https://chrispietrowicz.com/pl/wdrozenie-ai/): Wdrażam AI w małych i średnich firmach: odczyt dokumentów, automatyzacja procesów, asystenci na danych firmy i integracja z Twoimi systemami. Pilot w 2–6 tygodni.
-- [Aplikacje dla firm na zamówienie](https://chrispietrowicz.com/pl/aplikacje-dla-firm/): Tworzę aplikacje webowe dla firm: narzędzia wewnętrzne zamiast Excela, panele klienta, integracje i MVP gotowe na produkcję. Jeden programista od zakresu po wdrożenie.
-- [Programista z doświadczeniem w fintechu](https://chrispietrowicz.com/pl/programista-fintech/): Programista z ponad 10-letnim doświadczeniem, w tym przy systemach fintech w Revolut i PwC. Integracje płatności, rozliczenia, audyt i niezawodny backend dla fintechów.
+- [Jak założyć agencję AI w swojej branży?](https://chrispietrowicz.com/pl/jak-zalozyc-agencje-ai/): Znasz branżę i chcesz otworzyć agencję AI? Jako wspólnik techniczny i CTO zbuduję z Tobą firmę, w której agenci AI pomagają realizować zlecenia.
+- [Wdrożenie AI w firmie](https://chrispietrowicz.com/pl/wdrozenie-ai/): Wdrażam agentów AI w firmach. Łączę pocztę, dokumenty i systemy sprzedaży, żeby agent mógł przygotować ofertę, a Ty zdecydować o jej wysłaniu.
+- [Aplikacje dla firm na zamówienie](https://chrispietrowicz.com/pl/aplikacje-dla-firm/): Tworzę aplikacje dla firm, od pierwszej wersji produktu po panel klienta. Łączę agentów AI z płatnościami, dokumentami i narzędziami Twojego zespołu.
+- [Programista z doświadczeniem w fintechu](https://chrispietrowicz.com/pl/programista-fintech/): Buduję systemy płatności i rozliczeń oraz agentów AI do analizy rozbieżności. Mam ponad 10 lat doświadczenia w tworzeniu oprogramowania, m.in. w Revolut i PwC.
 
 ## Independent projects
-- SolveIT — pricing software for car parts distributors. At my own company, I moved pricing calculations from Excel into a custom application. Distributors could recalculate prices for hundreds of thousands of products in seconds.
-- [Reviews Coach](https://reviewscoach.com/): own product built end to end — Chrome extension, backend, dashboard, Google sign-in, AI integration and paid subscriptions.
+- SolveIT — Pricing engine for automotive parts distributors. Distributors used Excel to calculate prices. At SolveIT, I built an application that applied their pricing rules across the entire catalogue. They could recalculate prices for hundreds of thousands of products in seconds.
+- [Reviews Coach](https://reviewscoach.com/): Business owners get a draft reply directly in Google Maps. They review the wording and decide what to publish. I built the full product, from the Chrome extension and AI integration to paid subscriptions.
 
 ## Profile
 - [LinkedIn](https://www.linkedin.com/in/krzysztof-pietrowicz-492744a6/)
